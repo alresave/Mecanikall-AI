@@ -3,3 +3,12 @@
 .env.*
 !.env.example
 !.env.template
+
+# macOS metadata
+.DS_Store
+
+# Database backups may contain private data
+backups/
+
+# Python virtual environments
+.venv/

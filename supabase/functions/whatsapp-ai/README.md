@@ -1,19 +1,3 @@
-# Mecanikall AI — Edge Function
+# WhatsApp AI
 
-Configura y despliega:
-
-```bash
-supabase secrets set OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o
-supabase functions deploy whatsapp-ai
-```
-
-El endpoint acepta un historial de una sola sesión, ordenado de antiguo a reciente. El último mensaje debe ser de usuario:
-
-```json
-{
-  "sessionId": "wa_52_5512345678",
-  "messages": [{ "role": "user", "content": "Mi coche rechina al frenar" }]
-}
-```
-
-`reply` está listo para enviar a WhatsApp. `phase`, `urgency` y `shouldOfferWorkshop` permiten controlar el flujo. Antes de exponerlo públicamente, protege el endpoint mediante JWT o verificación de firma del proveedor de WhatsApp.
+Endpoint interno de generación y extracción de estado. Requiere el encabezado `x-internal-secret` con `AI_INTERNAL_SECRET`; no debe invocarse desde un cliente público. Consulta el [README principal](../../../README.md) para despliegue, secretos y pruebas.
