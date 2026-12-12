@@ -1,12 +1,25 @@
-# Pendientes
+# Pendientes · Mecanikall AI
 
-- [x] Registrar `WHATSAPP_APP_SECRET` en los secretos de Supabase (validez aún no comprobada).
-- [x] Registrar `WHATSAPP_ACCESS_TOKEN` en los secretos de Supabase (validez aún no comprobada).
-- [ ] Configurar en Meta el webhook `https://rfmtfyrlidtpbugsjrwg.supabase.co/functions/v1/whatsapp-webhook`, usando el valor local de `WHATSAPP_VERIFY_TOKEN` y suscribirse al evento `messages`.
-- [x] Agregar créditos de API a la organización de OpenAI asociada a la clave; la conexión ya responde.
-- [x] Desplegar la corrección de validación de `whatsapp-ai` y comprobar que OpenAI genere una respuesta en producción.
-- [ ] Ajustar y probar la instrucción de una sola pregunta: la prueba solicitó varios datos en un mensaje.
-- [ ] Probar de extremo a extremo la recepción de un mensaje de WhatsApp, la respuesta de IA y su entrega al remitente.
-- [ ] Probar duplicados, reintentos y el procedimiento para resolver entregas `uncertain` sin enviar respuestas duplicadas.
-- [ ] Configurar alertas para trabajos `failed`, `uncertain` y mensajes acumulados en la cola.
-- [ ] Definir y programar la política de retención de conversaciones y datos personales.
+## Chat web y OpenAI
+
+- [x] Usar OpenAI como proveedor del prediagnóstico web y desplegar `mecanikall-ai` en Supabase.
+- [x] Probar en producción, mediante el servicio, una sesión anónima y una conversación de dos turnos con prediagnóstico. Falta validar visualmente el chat en un navegador.
+- [ ] Probar en la interfaz web el inicio, la continuación y el reinicio de una conversación, incluidos los estados de carga y error.
+- [ ] Agregar pruebas del comportamiento conversacional: una pregunta principal por mensaje, conservación del contexto, datos incompletos y advertencias ante peligro. La prueba anterior de una pregunta no cumplió consistentemente la instrucción; no asumir que ya está resuelta para el chat web.
+- [ ] Verificar el control de abuso y los límites de uso del chat antes de ampliar su exposición pública.
+- [ ] Definir qué datos de conversación conserva el sistema web, sus plazos de retención y el procedimiento de eliminación de acuerdo con el aviso de privacidad; implementar lo que corresponda.
+
+## Integración anterior de WhatsApp · decisión pendiente
+
+El chat web es el canal elegido. Las funciones, la cola y la configuración de WhatsApp aún existen; no se ha verificado que estén desactivadas en producción. Conservar estos pendientes solo si se decide mantener o reactivar el canal. Si se retira, inventariar los recursos y datos antes de desactivar funciones, programación y secretos; definir la conservación de datos históricos.
+
+- [ ] Decidir si se retira o conserva la integración de WhatsApp y documentar el estado real de sus recursos en producción.
+- [ ] Si se conserva: configurar el webhook en Meta y la suscripción `messages`; validar los secretos ya registrados.
+- [ ] Si se conserva: probar recepción y respuesta de extremo a extremo, duplicados, reintentos y conciliación de entregas `uncertain`.
+- [ ] Si se conserva: configurar alertas para `failed`, `uncertain` y acumulación de `queued`.
+- [ ] Definir la retención de los datos históricos de WhatsApp antes de programar su eliminación, tanto si el canal se conserva como si se retira.
+
+## Antecedentes comprobados
+
+- [x] Se registraron los secretos de WhatsApp en Supabase; su validez no se ha comprobado.
+- [x] La conexión de OpenAI responde y `whatsapp-ai` se desplegó anteriormente; esto no confirma la entrega por WhatsApp.
