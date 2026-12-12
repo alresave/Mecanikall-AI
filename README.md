@@ -43,9 +43,17 @@ La llamada inmediata al trabajador es de mejor esfuerzo. Es obligatorio programa
 
 ## Desarrollo y pruebas
 
+### Motor compartido para web y WhatsApp
+
+Este repositorio contiene las dos funciones que usan el motor de OpenAI de `supabase/functions/_shared/openai.ts`: `mecanikall-ai` conserva el contrato de la aplicación web y `whatsapp-ai` conserva el contrato del trabajador de WhatsApp. Las reglas generales de seguridad y la configuración del proveedor son compartidas; cada canal mantiene sus propias instrucciones de formato y manejo de sesión. La función web usa el prompt versionado en `mecanikall-ai/prompt.ts` y ya no necesita el secreto `MECANIKALL_AI_SYSTEM_PROMPT` ni las claves de Google AI.
+
+Ambas funciones requieren `OPENAI_API_KEY` y aceptan `OPENAI_MODEL` (por defecto `gpt-4o`). La función web mantiene su verificación de sesión de Supabase y el mecanismo anterior de `MECANIKALL_AI_WEBHOOK_SECRET`; WhatsApp mantiene `AI_INTERNAL_SECRET`. Antes de desplegar, prueba las dos funciones en un proyecto Supabase aislado, incluyendo inicio y continuación del diagnóstico web, creación de tickets, mensajes de riesgo, entrega por WhatsApp y fallos de OpenAI. La aplicación web sigue llamando a `mecanikall-ai`, sin cambios en el cliente.
+
+Una vez validadas, despliega `mecanikall-ai` y `whatsapp-ai` desde este repositorio al mismo proyecto Supabase, conservando la configuración de autenticación existente. El repositorio web también contiene una copia de `mecanikall-ai` y del módulo compartido: mantén ambas copias sincronizadas antes de futuros despliegues para evitar que se restaure una versión anterior.
+
 ```bash
-deno check supabase/functions/whatsapp-ai/index.ts supabase/functions/whatsapp-webhook/index.ts supabase/functions/whatsapp-worker/index.ts
-deno test supabase/functions/_shared/agent_test.ts
+deno check supabase/functions/mecanikall-ai/index.ts supabase/functions/whatsapp-ai/index.ts supabase/functions/whatsapp-webhook/index.ts supabase/functions/whatsapp-worker/index.ts
+deno test --allow-env=OPENAI_API_KEY,OPENAI_MODEL supabase/functions/_shared/agent_test.ts supabase/functions/_shared/openai_test.ts
 supabase functions serve --env-file .env.local
 ```
 
