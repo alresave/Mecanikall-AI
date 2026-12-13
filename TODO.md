@@ -13,13 +13,13 @@ Prioridades: **P0** atención inmediata; **P1** alta; **P2** media; **P3** futur
 
 ## Mejoras de IA propuestas
 
-- [ ] **P0** Corregir el borrador de ofertas para que el tiempo indique la llegada del taller al cliente. El ajuste está en los archivos locales de ambos repositorios; falta confirmarlo, subirlo, desplegar la función y comprobar el resultado en producción. La prueba anterior lo interpretó como llegada del cliente al taller.
+- [x] Corregir y desplegar el tiempo de llegada del taller al cliente en los borradores de oferta. Pasaron dos pruebas unitarias y una prueba del servicio en producción confirmó el texto con 30 minutos.
 - [ ] **P1** Validar con casos representativos las preguntas adaptadas, la especialidad orientativa y los borradores de oferta y explicación, incluidos errores y datos ausentes.
 - [x] Desplegar las preguntas adaptadas, la clasificación orientativa y las acciones para redactar ofertas y explicar diagnósticos el 2026-12-13. La clasificación no asigna talleres.
 
 - [x] Generar un resumen orientativo para el taller al crear una solicitud; conservar los datos originales y pedir al cliente autorización para incluir sus mensajes del chat.
 - [ ] **P1** Validar visualmente en un ticket completo que el resumen llegue al taller, sea fiel a los datos aportados y no impida crear la solicitud cuando la IA falle.
-- [ ] **P1** Adaptar las preguntas del asistente a los síntomas reportados, manteniendo advertencias de seguridad y evitando repetir datos.
+- [ ] **P1** Comprobar que las preguntas adaptadas a los síntomas mantengan las advertencias de seguridad y no repitan datos.
 - [ ] **P2** Evaluar la clasificación orientativa de fallas por especialidad y medir su utilidad antes de usarla para seleccionar talleres.
 - [ ] **P3** Evaluar soporte multimodal para describir fotos y audio, sus límites, costos, privacidad y validación con talleres antes de implementarlo.
 - [ ] **P3** Evaluar recomendaciones y recordatorios de mantenimiento basados en servicios registrados; definir consentimiento, canal y frecuencia antes de enviar mensajes.
