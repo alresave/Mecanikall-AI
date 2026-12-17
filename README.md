@@ -1,5 +1,7 @@
 # Mecanikall AI para WhatsApp
 
+> **Repositorio histórico:** el chat web vigente se mantiene en el repositorio Mecanikall. No despliegues desde aquí la copia antigua de `mecanikall-ai`. Se decidió retirar el bot y la API de WhatsApp; su estado remoto y sus datos siguen pendientes de inventario. Los enlaces manuales de contacto por WhatsApp siguen formando parte de la aplicación.
+
 Asistente de prediagnóstico automotriz para WhatsApp, con Supabase Edge Functions, OpenAI y WhatsApp Cloud API. Sus respuestas son orientativas y no sustituyen una inspección física.
 
 ## Arquitectura
@@ -8,7 +10,7 @@ Meta firma los eventos que recibe `whatsapp-webhook`. El webhook guarda cada men
 
 La llamada inmediata al trabajador es de mejor esfuerzo. Es obligatorio programar invocaciones periódicas para recuperar trabajos pendientes, reintentos y procesos interrumpidos. El proyecto de producción MecaniKall tiene configurado un trabajo de Supabase Cron cada minuto, con el secreto protegido en Vault.
 
-## Configuración
+## Configuración histórica del bot (no desplegar)
 
 1. Vincula el proyecto y aplica las migraciones con `supabase link --project-ref TU_PROJECT_REF` y `supabase db push`. Haz respaldo y prueba la migración en un entorno de prueba antes de producción.
 2. Configura los secretos en Supabase. Genera `AI_INTERNAL_SECRET`, `WHATSAPP_WORKER_SECRET` y `WHATSAPP_VERIFY_TOKEN` como valores largos, aleatorios y distintos:
@@ -41,7 +43,7 @@ La llamada inmediata al trabajador es de mejor esfuerzo. Es obligatorio programa
 - Define un plazo de retención con base en tu aviso de privacidad y programa con privilegios de servicio `select public.purge_whatsapp_history(N)` con el número de días elegido. La función elimina historial, estados inactivos y trabajos terminados antiguos; mantiene los trabajos pendientes o inciertos. Tras borrar IDs antiguos, ya no es posible deduplicar reintentos de esos mensajes.
 - `system_prompt.txt` es documentación de referencia; el prompt ejecutado está en `whatsapp-ai/index.ts`. Mantén ambos alineados al cambiar el comportamiento.
 
-## Desarrollo y pruebas
+## Desarrollo y pruebas históricas
 
 ### Motor compartido para web y WhatsApp
 
@@ -49,7 +51,7 @@ Este repositorio contiene las dos funciones que usan el motor de OpenAI de `supa
 
 Ambas funciones requieren `OPENAI_API_KEY` y aceptan `OPENAI_MODEL` (por defecto `gpt-4o`). La función web mantiene su verificación de sesión de Supabase y el mecanismo anterior de `MECANIKALL_AI_WEBHOOK_SECRET`; WhatsApp mantiene `AI_INTERNAL_SECRET`. Antes de desplegar, prueba las dos funciones en un proyecto Supabase aislado, incluyendo inicio y continuación del diagnóstico web, creación de tickets, mensajes de riesgo, entrega por WhatsApp y fallos de OpenAI. La aplicación web sigue llamando a `mecanikall-ai`, sin cambios en el cliente.
 
-Una vez validadas, despliega `mecanikall-ai` y `whatsapp-ai` desde este repositorio al mismo proyecto Supabase, conservando la configuración de autenticación existente. El repositorio web también contiene una copia de `mecanikall-ai` y del módulo compartido: mantén ambas copias sincronizadas antes de futuros despliegues para evitar que se restaure una versión anterior.
+La función web vigente se mantiene en el repositorio Mecanikall; no despliegues esta copia. El canal automático de WhatsApp está pendiente de retirada: antes de modificar funciones, cron, secretos o datos remotos, inventaría su estado y define la retención correspondiente.
 
 ```bash
 deno check supabase/functions/mecanikall-ai/index.ts supabase/functions/whatsapp-ai/index.ts supabase/functions/whatsapp-webhook/index.ts supabase/functions/whatsapp-worker/index.ts

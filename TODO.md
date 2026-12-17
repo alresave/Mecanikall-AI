@@ -1,12 +1,14 @@
 # Pendientes · Mecanikall AI
 
+> Actualización 2026-12-17: el código vigente de la función web y sus pendientes se mantienen en el repositorio **Mecanikall**. Esta copia de `mecanikall-ai` quedó desactualizada y no debe desplegarse. Se eligió retirar el bot y la API de WhatsApp; el contacto manual entre cliente y taller se conserva.
+
 Prioridades: **P0** atención inmediata; **P1** alta; **P2** media; **P3** futura o condicionada.
 
 ## Chat web y OpenAI
 
 - [x] Usar OpenAI como proveedor del prediagnóstico web y desplegar `mecanikall-ai` en Supabase.
 - [x] Probar en producción, mediante el servicio, una sesión anónima y una conversación de dos turnos con prediagnóstico. Falta validar visualmente el chat en un navegador.
-- [ ] **P1** Probar en la interfaz web el inicio, la continuación y el reinicio de una conversación, incluidos los estados de carga y error.
+- [ ] **P1** Validar visualmente el estado de error del chat web. El 2026-12-15 se validaron inicio, dos turnos, carga y reinicio en la versión publicada y se corrigieron los formularios.
 - [ ] **P1** Agregar pruebas del comportamiento conversacional: una pregunta principal por mensaje, conservación del contexto, datos incompletos y advertencias ante peligro. La prueba anterior de una pregunta no cumplió consistentemente la instrucción; no asumir que ya está resuelta para el chat web.
 - [ ] **P1** Verificar el control de abuso y los límites de uso del chat antes de ampliar su exposición pública.
 - [ ] **P1** Definir qué datos de conversación conserva el sistema web, sus plazos de retención y el procedimiento de eliminación de acuerdo con el aviso de privacidad; implementar lo que corresponda.
@@ -25,15 +27,13 @@ Prioridades: **P0** atención inmediata; **P1** alta; **P2** media; **P3** futur
 - [ ] **P3** Evaluar recomendaciones y recordatorios de mantenimiento basados en servicios registrados; definir consentimiento, canal y frecuencia antes de enviar mensajes.
 - [ ] **P3** Evaluar análisis agregado de solicitudes, abandonos y tiempos de respuesta con controles de privacidad.
 
-## Integración anterior de WhatsApp · decisión pendiente
+## Integración anterior de WhatsApp · retirada pendiente
 
-El chat web es el canal elegido. Las funciones, la cola y la configuración de WhatsApp aún existen; no se ha verificado que estén desactivadas en producción. Conservar estos pendientes solo si se decide mantener o reactivar el canal. Si se retira, inventariar los recursos y datos antes de desactivar funciones, programación y secretos; definir la conservación de datos históricos.
+El chat web es el canal elegido y se decidió retirar el bot y la API de WhatsApp. Las funciones, la cola y la configuración históricas aún pueden existir en producción; no se ha verificado su estado. Inventariar recursos y datos antes de desactivar funciones, programación o secretos, y definir la conservación de los datos históricos.
 
-- [ ] **P3** Decidir si se retira o conserva la integración de WhatsApp y documentar el estado real de sus recursos en producción.
-- [ ] **P3** Si se conserva: configurar el webhook en Meta y la suscripción `messages`; validar los secretos ya registrados.
-- [ ] **P3** Si se conserva: probar recepción y respuesta de extremo a extremo, duplicados, reintentos y conciliación de entregas `uncertain`.
-- [ ] **P3** Si se conserva: configurar alertas para `failed`, `uncertain` y acumulación de `queued`.
-- [ ] **P3** Definir la retención de los datos históricos de WhatsApp antes de programar su eliminación, tanto si el canal se conserva como si se retira.
+- [x] Decidir retirar la integración automática del bot y la API de WhatsApp, manteniendo los enlaces de contacto manual.
+- [ ] **P2** Inventariar el estado real de funciones, cron, secretos y datos del bot en Supabase y Meta; preparar un plan de retirada antes de modificar producción.
+- [ ] **P2** Definir la retención y eliminación de los datos históricos de WhatsApp conforme al aviso de privacidad.
 
 ## Antecedentes comprobados
 
